@@ -1,18 +1,25 @@
-"""Write the final boss name for the make.fun 'Name the Final Boss' bounty.
+"""Entry point for the 'Name the Final Boss' submission.
 
-Deterministic, stdlib only, no network, no wall clock: writes the chosen
-original boss name to /output/entry.txt (UTF-8, name only, no extra text).
+Writes the chosen boss name to /output/entry.txt.
+
+Deterministic, Python standard library only, no network access
+and no wall-clock use.
 """
 
-from pathlib import Path
+import os
 
-BOSS_NAME = "The Last Silence"
+NAME = "The Last Silence"
+DESTINATION = "/output/entry.txt"
+
+
+def write_name(path: str, name: str) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="") as handle:
+        handle.write(name)
 
 
 def main() -> None:
-    output_path = Path("/output/entry.txt")
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(BOSS_NAME, encoding="utf-8")
+    write_name(DESTINATION, NAME)
 
 
 if __name__ == "__main__":
